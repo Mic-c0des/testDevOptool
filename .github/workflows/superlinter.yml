@@ -1,7 +1,5 @@
 name: Super-Linter
-
 on: push
-
 jobs:
   super-lint:
     name: Lint code base
@@ -9,9 +7,11 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v2
-
+        with:
+          fetch-depth: 0  # Required for super-linter to detect changed files
       - name: Run Super-Linter
         uses: github/super-linter@v4
         env:
           DEFAULT_BRANCH: main
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VALIDATE_ALL_CODEBASE: false  # Only lint changed files, not full history
